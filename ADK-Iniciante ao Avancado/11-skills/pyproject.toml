@@ -1,0 +1,11 @@
+[project]
+name = "11-skills"
+version = "0.1.0"
+description = "ADK: 11-skills"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "google-adk>=2.15.0",
+    "litellm>=1.84",
+    "mcp",
+]

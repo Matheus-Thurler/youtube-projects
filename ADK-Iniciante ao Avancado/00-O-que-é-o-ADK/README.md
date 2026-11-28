@@ -40,21 +40,25 @@ Fonte: só a doc oficial do ADK: [Technical Overview](https://adk.dev/get-starte
 | 03 | Models (outros LLMs) |
 | 04 | `output_schema` / `output_key` |
 | 05 | Multi-agent |
-| 06 | Session, State, Memory |
-| 07 | Grounding / RAG |
-| 08 | MCP |
-| 09 | Workflow agents e graph `Workflow` |
-| 10 | Callbacks, plugins, safety |
-| 11 | Observability |
-| 12 | Evaluation |
-| 13 | Runner, Event Loop, Events, RunConfig, Resume |
-| 14 | App, contexto, context caching e compaction |
-| 15 | Artifacts |
-| 16 | API Server e FastAPI (`get_fast_api_app`) |
-| 17 | A2A (agent2agent) |
-| 18 | agents-cli |
-| 19 | Deploy (Cloud Run, GKE, Agent Runtime) |
-| 20 | Projeto final |
+| 06 | `SequentialAgent` e `ParallelAgent` |
+| 07 | Session, State, Memory |
+| 08 | Grounding / RAG |
+| 09 | MCP |
+| 10 | Tools avançadas: long running, `AgentTool`, confirmação, OpenAPI, auth |
+| 11 | Skills |
+| 12 | `LoopAgent` e graph `Workflow` |
+| 13 | Workflows dinâmicos, humano no loop, retry |
+| 14 | Callbacks, plugins, safety |
+| 15 | Observability |
+| 16 | Evaluation |
+| 17 | Runner, Event Loop, Events, RunConfig, Resume |
+| 18 | App, contexto, context caching e compaction |
+| 19 | Artifacts |
+| 20 | API Server e FastAPI (`get_fast_api_app`) |
+| 21 | A2A (agent2agent) |
+| 22 | agents-cli |
+| 23 | Deploy (Cloud Run, GKE, Agent Runtime) |
+| 24 | Projeto final |
 
 ## Roteiro do vídeo
 1. O que o ADK resolve (construir, avaliar, fazer deploy).

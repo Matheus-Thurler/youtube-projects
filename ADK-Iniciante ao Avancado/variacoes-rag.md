@@ -1,6 +1,6 @@
 # Variações de RAG
 
-Todas resolvem o mesmo problema: dar ao LLM a informação certa na hora de responder. Comece pelo RAG simples (`06-rag`) e só adicione uma variação quando a avaliação mostrar um problema que ela resolve.
+Todas resolvem o mesmo problema: dar ao LLM a informação certa na hora de responder. Comece pelo RAG simples (`08-rag`) e só adicione uma variação quando a avaliação mostrar um problema que ela resolve.
 
 ## RAG simples (base)
 

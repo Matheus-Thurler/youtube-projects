@@ -64,6 +64,43 @@ uv run adk web
 ```
 Escolha `team_agent`. Diga *Hi!* ou *Bye!* e veja, nos eventos, o `coordinator` delegando ao sub-agente. `team_agent/agent.py`: root + dois especialistas, cada um com `description` clara.
 
+## Mesmo time em YAML (Agent Config)
+Doc: https://adk.dev/agents/config/ (recurso experimental).
+
+`yaml_team/` é o `team_agent` sem montar agente em Python:
+
+```
+yaml_team/
+├── __init__.py
+├── .env
+├── root_agent.yaml        # coordinator
+├── agents/                # um YAML por sub-agente
+│   ├── greeting_agent.yaml
+│   ├── farewell_agent.yaml
+│   ├── pedido_agent.yaml
+│   └── confirmacao_agent.yaml
+├── tools.py               # funções usadas como tools
+└── models.py              # LiteLlm (modelo local)
+```
+
+- O root liga os sub-agentes por `sub_agents: - config_path: agents/x.yaml` (caminho relativo, dentro da pasta do agente).
+- Tools entram pelo nome completo: `yaml_team.tools.say_hello`.
+- O YAML não passa argumentos de construtor, então o `LiteLlm` fica em `models.py` e é referenciado com `model_code`.
+
+Rodar: `cp .env.example yaml_team/.env`, `uv run adk web` e escolher `yaml_team`.
+
+### Duas formas de carregar o YAML
+| Pasta | O que tem | Quem lê o YAML |
+|---|---|---|
+| `yaml_team/` | só config (`root_agent.yaml`) | o ADK, direto |
+| `yaml_code_team/` | os mesmos YAMLs + `agent.py` | o seu código, com `config_agent_utils.from_config()` |
+
+O ADK procura `root_agent` nesta ordem: `__init__.py`, `agent.py`, `root_agent.yaml`.
+
+Cada pasta é independente, com seus próprios YAMLs. A diferença é o `agent.py`, e os nomes completos nos YAMLs (`yaml_team.*` vs `yaml_code_team.*`). Use a forma com código quando precisar fazer algo em Python antes ou depois de carregar o agente.
+
+Para rodar: `cp .env.example yaml_code_team/.env`, `uv run adk web` e escolher `yaml_code_team`.
+
 ## Passando valores entre agentes (state)
 Mesma ideia do ep 04 (`output_key`), agora com dois agentes:
 - `pedido_agent` extrai produto e quantidade e grava com `output_key="pedido"` → `state["pedido"]`.
@@ -73,7 +110,7 @@ Fluxo no `adk web`:
 1. *Quero 2 pizzas de calabresa* → coordinator delega ao `pedido_agent`; aba **State** mostra `pedido`.
 2. *Pode confirmar meu pedido* → coordinator delega ao `confirmacao_agent`, que confirma usando o valor salvo pelo outro agente.
 
-Quem decide a ordem aqui é o LLM (delegação). Para ordem fixa, ver o ep 09 (workflow agents).
+Quem decide a ordem aqui é o LLM (delegação). Para ordem fixa, ver o ep 06 (sequential e parallel).
 
 ## Roteiro do vídeo
 1. Limite do agente único e por que dividir.
@@ -81,4 +118,4 @@ Quem decide a ordem aqui é o LLM (delegação). Para ordem fixa, ver o ep 09 (w
 3. Root com `sub_agents=[...]` e ver a delegação no `adk web` (eventos).
 4. Modos `chat`, `task`, `single_turn` (tabela).
 5. Passar valor entre agentes: `output_key` + `{pedido?}` (state na aba State).
-6. Ligação com o episódio 09 (workflow agents) para fluxos fixos.
+6. Ligação com o episódio 06 (sequential e parallel) para fluxos fixos.

@@ -1,0 +1,11 @@
+[project]
+name = "23-deploy"
+version = "0.1.0"
+description = "ADK: 23-deploy"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "google-adk>=2.15.0",
+    "litellm>=1.84",
+    "mcp",
+]

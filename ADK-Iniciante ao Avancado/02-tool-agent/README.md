@@ -52,7 +52,7 @@ Recomendado: prefixo `temp:` no state. Vale só para a invocação atual; todas 
 - Construir pensando em execução paralela/assíncrona: https://adk.dev/tools-custom/performance/
 
 ## Outros tipos de tool na mesma página
-Long running function tools (`LongRunningFunctionTool`) e Agent-as-a-Tool. Veja também MCP no episódio 08.
+Long running function tools (`LongRunningFunctionTool`) e Agent-as-a-Tool estão no ep 10. Veja também MCP no episódio 09.
 
 ## Exemplo (uv)
 Pasta criada com `uv init` + `uv add google-adk`. Instalar: `uv sync`.
