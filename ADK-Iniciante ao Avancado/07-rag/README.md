@@ -46,12 +46,12 @@ Ver `../08-mcp-tools/`.
 ## Exemplo (uv)
 Pasta criada com `uv init` + `uv add google-adk`. Instalar: `uv sync`.
 
-Copie a chave: `cp .env.example rag_agent/.env` e edite `GOOGLE_API_KEY`.
+Modelo local (LM Studio, como no ep 03): `lms server start` e `cp .env.example rag_agent/.env`. Troque o modelo em `LLM_MODEL`.
 
 ```shell
 uv run adk web
 ```
-`FilesRetrieval` gera embeddings ao carregar o agente, então a chave precisa estar válida já na abertura. Docs indexados: `rag_agent/docs/`.
+`FilesRetrieval` gera embeddings ao carregar o agente, então o servidor do LM Studio precisa estar ligado já na abertura. O embedding também é local (`OpenAILikeEmbedding` + `EMBEDDING_MODEL`). Docs indexados: `rag_agent/docs/`.
 
 ## Sugestão de roteiro do vídeo
 1. O que é grounding e os três caminhos da doc.

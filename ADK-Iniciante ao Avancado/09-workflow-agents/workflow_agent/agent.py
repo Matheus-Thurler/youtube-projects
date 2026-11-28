@@ -1,7 +1,10 @@
 """Template workflows: dois pesquisadores em paralelo, depois um sintetizador em sequência."""
-from google.adk.agents import Agent, ParallelAgent, SequentialAgent
+import os
 
-MODEL = "gemini-flash-latest"
+from google.adk.agents import Agent, ParallelAgent, SequentialAgent
+from google.adk.models.lite_llm import LiteLlm
+
+MODEL = LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b"))
 
 energy = Agent(
     model=MODEL, name="energy_researcher",

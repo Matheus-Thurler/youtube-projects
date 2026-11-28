@@ -1,5 +1,8 @@
+import os
+
 from google.adk.agents import Agent
 from google.adk.agents.remote_a2a_agent import AGENT_CARD_WELL_KNOWN_PATH, RemoteA2aAgent
+from google.adk.models.lite_llm import LiteLlm
 
 prime_agent = RemoteA2aAgent(
     name="prime_agent",
@@ -8,7 +11,7 @@ prime_agent = RemoteA2aAgent(
 )
 
 root_agent = Agent(
-    model="gemini-flash-latest",
+    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b")),
     name="root_agent",
     instruction="Delegate any question about prime numbers to prime_agent.",
     sub_agents=[prime_agent],

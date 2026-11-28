@@ -1,7 +1,10 @@
+import os
+
 from google.adk.agents import Agent
 from google.adk.agents.callback_context import CallbackContext
 from google.adk.apps import App
 from google.adk.models import LlmRequest, LlmResponse
+from google.adk.models.lite_llm import LiteLlm
 from google.adk.plugins.base_plugin import BasePlugin
 from google.adk.tools.base_tool import BaseTool
 from google.adk.tools.tool_context import ToolContext
@@ -35,7 +38,7 @@ class CountToolsPlugin(BasePlugin):
 
 
 root_agent = Agent(
-    model="gemini-flash-latest",
+    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b")),
     name="guard_agent",
     instruction="Use get_status para responder sobre serviços.",
     tools=[get_status],

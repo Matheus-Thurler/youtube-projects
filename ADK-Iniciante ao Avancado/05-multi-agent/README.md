@@ -57,16 +57,28 @@ Regras da doc:
 `disallow_transfer_to_parent`, `disallow_transfer_to_peers`; regras comuns a todos os agentes com `GlobalInstructionPlugin`: https://adk.dev/workflows/collaboration/
 
 ## Exemplo (uv)
-Pasta criada com `uv init` + `uv add google-adk`. Instalar: `uv sync`. A chave fica em `team_agent/.env` (modelo em `.env.example`).
+Pasta criada com `uv init` + `uv add google-adk`. Instalar: `uv sync`. Modelo local (LM Studio, como no ep 03): `lms server start` e `cp .env.example team_agent/.env`. Troque o modelo em `LLM_MODEL`.
 
 ```shell
 uv run adk web
 ```
 Escolha `team_agent`. Diga *Hi!* ou *Bye!* e veja, nos eventos, o `coordinator` delegando ao sub-agente. `team_agent/agent.py`: root + dois especialistas, cada um com `description` clara.
 
+## Passando valores entre agentes (state)
+Mesma ideia do ep 04 (`output_key`), agora com dois agentes:
+- `pedido_agent` extrai produto e quantidade e grava com `output_key="pedido"` → `state["pedido"]`.
+- `confirmacao_agent` lê esse valor na `instruction` com `{pedido?}` (o `?` evita erro se a chave ainda não existe).
+
+Fluxo no `adk web`:
+1. *Quero 2 pizzas de calabresa* → coordinator delega ao `pedido_agent`; aba **State** mostra `pedido`.
+2. *Pode confirmar meu pedido* → coordinator delega ao `confirmacao_agent`, que confirma usando o valor salvo pelo outro agente.
+
+Quem decide a ordem aqui é o LLM (delegação). Para ordem fixa, ver o ep 09 (workflow agents).
+
 ## Roteiro do vídeo
 1. Limite do agente único e por que dividir.
 2. Criar 2 sub-agentes com `name` e `description` claros.
 3. Root com `sub_agents=[...]` e ver a delegação no `adk web` (eventos).
 4. Modos `chat`, `task`, `single_turn` (tabela).
-5. Ligação com o episódio 09 (workflow agents) para fluxos fixos.
+5. Passar valor entre agentes: `output_key` + `{pedido?}` (state na aba State).
+6. Ligação com o episódio 09 (workflow agents) para fluxos fixos.

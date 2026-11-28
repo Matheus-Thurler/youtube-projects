@@ -1,5 +1,8 @@
+import os
+
 from google.adk.a2a.utils.agent_to_a2a import to_a2a
 from google.adk.agents import Agent
+from google.adk.models.lite_llm import LiteLlm
 
 
 def check_prime(nums: list[int]) -> str:
@@ -10,7 +13,7 @@ def check_prime(nums: list[int]) -> str:
 
 
 root_agent = Agent(
-    model="gemini-flash-latest",
+    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b")),
     name="prime_agent",
     description="Checks whether numbers are prime.",
     instruction="Use the check_prime tool to answer whether numbers are prime.",

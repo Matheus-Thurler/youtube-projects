@@ -2,9 +2,12 @@
 
 As tools são falsas (dados fixos). O cenário SRE é exemplo do projeto, não da doc do ADK.
 """
-from google.adk.agents import Agent, ParallelAgent, SequentialAgent
+import os
 
-MODEL = "gemini-flash-latest"
+from google.adk.agents import Agent, ParallelAgent, SequentialAgent
+from google.adk.models.lite_llm import LiteLlm
+
+MODEL = LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b"))
 
 
 def query_metrics(service: str) -> dict:

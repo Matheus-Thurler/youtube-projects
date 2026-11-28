@@ -1,10 +1,13 @@
+import os
+
 from google.adk.agents import Agent
 from google.adk.agents.context_cache_config import ContextCacheConfig
 from google.adk.apps import App
 from google.adk.apps.app import EventsCompactionConfig
+from google.adk.models.lite_llm import LiteLlm
 
 root_agent = Agent(
-    model="gemini-flash-latest",
+    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b")),
     name="greeter_agent",
     description="An agent that provides a friendly greeting.",
     instruction="Reply with Hello, World!",

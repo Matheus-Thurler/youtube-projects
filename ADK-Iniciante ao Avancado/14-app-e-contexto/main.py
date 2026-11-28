@@ -4,7 +4,7 @@ from app_agent.agent import app
 from dotenv import load_dotenv
 from google.adk.runners import InMemoryRunner
 
-load_dotenv()  # lê GOOGLE_API_KEY do .env
+load_dotenv("app_agent/.env")  # config do modelo local
 
 
 async def main():

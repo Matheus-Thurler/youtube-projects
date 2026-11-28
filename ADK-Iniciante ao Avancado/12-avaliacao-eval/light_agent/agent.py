@@ -1,4 +1,7 @@
+import os
+
 from google.adk.agents import Agent
+from google.adk.models.lite_llm import LiteLlm
 
 
 def set_light(location: str, status: str) -> dict:
@@ -12,7 +15,7 @@ def set_light(location: str, status: str) -> dict:
 
 
 root_agent = Agent(
-    model="gemini-flash-latest",
+    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b")),
     name="light_agent",
     description="Controls lights in a house.",
     instruction="Use set_light to turn lights ON or OFF when asked. Confirm briefly.",

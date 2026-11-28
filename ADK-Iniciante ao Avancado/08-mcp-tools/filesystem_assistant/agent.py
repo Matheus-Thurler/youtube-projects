@@ -1,6 +1,7 @@
 import os
 
 from google.adk.agents import LlmAgent
+from google.adk.models.lite_llm import LiteLlm
 from google.adk.tools.mcp_tool import McpToolset, StdioConnectionParams
 from mcp import StdioServerParameters
 
@@ -9,7 +10,7 @@ TARGET_FOLDER = os.path.abspath(os.path.join(os.path.dirname(__file__), "files")
 os.makedirs(TARGET_FOLDER, exist_ok=True)
 
 root_agent = LlmAgent(
-    model="gemini-flash-latest",
+    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b")),
     name="filesystem_assistant",
     instruction="Ajude o usuário a consultar arquivos. Use as tools disponíveis.",
     tools=[

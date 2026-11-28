@@ -88,7 +88,7 @@ Deploy em Agent Runtime ou Cloud Run (episódio 19).
 ## Exemplo (uv)
 Pasta criada com `uv init` + `uv add google-adk`. Instalar: `uv sync`.
 
-Copie a chave: `cp .env.example hello_agent/.env` e edite `GOOGLE_API_KEY`.
+Modelo local (LM Studio, como no ep 03): `lms server start` e `cp .env.example hello_agent/.env`. Troque o modelo em `LLM_MODEL`.
 
 ```shell
 uv run python main.py     # FastAPI próprio em :8080

@@ -58,7 +58,7 @@ Doc: https://adk.dev/observability/logging/
 ## Exemplo (uv)
 Pasta criada com `uv init` + `uv add google-adk`. Instalar: `uv sync`.
 
-Copie a chave: `cp .env.example obs_agent/.env` e edite `GOOGLE_API_KEY`.
+Modelo local (LM Studio, como no ep 03): `lms server start` e `cp .env.example obs_agent/.env`. Troque o modelo em `LLM_MODEL`.
 
 ```shell
 uv run adk web --log_level DEBUG

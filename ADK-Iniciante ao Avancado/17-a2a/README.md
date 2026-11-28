@@ -106,11 +106,11 @@ Mesmo desenho de time (root + sub-agentes), mas o sub-agente passa a ser um serv
 ## Exemplo (uv)
 Pasta criada com `uv init` + `uv add google-adk`. Instalar: `uv sync`.
 
-Copie a chave: `cp .env.example a2a_root/.env` e edite `GOOGLE_API_KEY`.
+Modelo local (LM Studio, como no ep 03): `lms server start` e `cp .env.example a2a_root/.env`. Troque o modelo em `LLM_MODEL`.
 
 ```shell
 # terminal 1: agente remoto via A2A
-uv run uvicorn remote_a2a.prime_agent.agent:a2a_app --host localhost --port 8001
+uv run uvicorn --env-file a2a_root/.env remote_a2a.prime_agent.agent:a2a_app --host localhost --port 8001
 # agent card: http://localhost:8001/.well-known/agent-card.json
 # terminal 2: agente consumidor
 uv run adk web --port 8000

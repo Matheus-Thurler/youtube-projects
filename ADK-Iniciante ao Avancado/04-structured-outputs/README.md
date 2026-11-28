@@ -42,12 +42,28 @@ Em Python, o ADK levanta `ValueError` se `generate_content_config` definir `tool
 ## Exemplo (uv)
 Pasta criada com `uv init` + `uv add google-adk`. Instalar: `uv sync`.
 
-Copie a chave: `cp .env.example capital_agent/.env` e edite `GOOGLE_API_KEY`.
+Modelo local (LM Studio, como no ep 03): `lms server start` e `cp .env.example capital_agent/.env`. Troque o modelo em `LLM_MODEL`.
 
 ```shell
 uv run adk web
 ```
 Pergunte um país; a resposta é JSON e o state ganha `found_capital`.
+
+## Explicação do código (`capital_agent/agent.py`)
+**O problema:** LLM responde texto livre ("A capital é Brasília", "Brasília, claro!"). Programa não consegue ler isso de forma confiável. Queremos JSON previsível: `{"capital": "Brasília"}`.
+
+**1. Schema (`CapitalOutput`):** modelo Pydantic com um campo `capital: str`. O `description` ajuda o modelo a saber o que preencher. Pydantic valida: resposta fora do formato não passa.
+
+**2. Agente (`LlmAgent`):**
+- `model`: qual LLM usa.
+- `name` / `description`: identidade do agente (a `description` pesa no multi-agent, ep 05).
+- `instruction`: "responda SÓ com JSON", reforça o formato no prompt.
+- `output_schema=CapitalOutput`: obriga a resposta final a seguir o schema.
+- `output_key="found_capital"`: guarda o resultado no `state` da sessão, para outro agente reaproveitar.
+
+**3. Demo no `adk web`:** pergunte "França", veja o JSON, abra a aba **State** e confira `found_capital` já parseado como `dict`.
+
+**Fechamento:** Pydantic define o formato, `output_schema` obriga, `output_key` guarda no state. No próximo episódio o state vira a cola entre agentes.
 
 ## Roteiro do vídeo
 1. Resposta em texto livre vs JSON previsível.
