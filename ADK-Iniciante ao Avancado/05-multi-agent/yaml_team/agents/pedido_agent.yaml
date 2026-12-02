@@ -3,6 +3,7 @@ agent_class: LlmAgent
 name: pedido_agent
 model_code:
   name: yaml_team.models.local_model
-description: Extracts the product and quantity from an order message the user wants to place.
-instruction: "Extract the order from the user message. Reply ONLY like: '<quantity> x <product>'."
-output_key: pedido  # resultado fica em state["pedido"]
+description: "Cuida de pedidos: quando o usuário quer comprar algo."
+instruction: "Use registrar_pedido com o produto e a quantidade da mensagem do usuário e responda com o resultado da tool."
+tools:
+  - name: yaml_team.tools.registrar_pedido

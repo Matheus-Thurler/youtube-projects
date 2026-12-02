@@ -11,7 +11,7 @@ def roll_die(sides: int) -> dict:
 
 
 root_agent = LlmAgent(
-    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b")),
+    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/qwen/qwen3.5-9b"), temperature=0, extra_body={"reasoning_effort": "none"}),
     name="dice_agent",
     description="Rolls dice.",
     instruction="You roll dice and answer questions about the outcome of the dice rolls.",

@@ -38,7 +38,7 @@ class CountToolsPlugin(BasePlugin):
 
 
 root_agent = Agent(
-    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b")),
+    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/qwen/qwen3.5-9b"), temperature=0, extra_body={"reasoning_effort": "none"}),
     name="guard_agent",
     instruction="Use get_status para responder sobre serviços.",
     tools=[get_status],

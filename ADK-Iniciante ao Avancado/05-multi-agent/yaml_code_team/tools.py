@@ -1,8 +1,13 @@
-def say_hello(name: str = "there") -> str:
-    """Provides a simple greeting."""
-    return f"Hello, {name}!"
+def saudar(nome: str = "amigo") -> str:
+    """Cumprimenta o usuário pelo nome."""
+    return f"Olá, {nome}!"
 
 
-def say_goodbye() -> str:
-    """Provides a simple farewell."""
-    return "Goodbye! Have a great day."
+def registrar_pedido(produto: str, quantidade: int) -> str:
+    """Registra um pedido com o produto e a quantidade."""
+    return f"Pedido registrado: {quantidade} x {produto}."
+
+
+def despedir() -> str:
+    """Despede-se do usuário."""
+    return "Tchau! Até a próxima."

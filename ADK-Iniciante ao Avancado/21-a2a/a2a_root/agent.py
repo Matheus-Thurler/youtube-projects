@@ -11,7 +11,7 @@ prime_agent = RemoteA2aAgent(
 )
 
 root_agent = Agent(
-    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b")),
+    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/qwen/qwen3.5-9b"), temperature=0, extra_body={"reasoning_effort": "none"}),
     name="root_agent",
     instruction="Delegate any question about prime numbers to prime_agent.",
     sub_agents=[prime_agent],

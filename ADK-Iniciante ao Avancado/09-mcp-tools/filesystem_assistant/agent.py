@@ -10,7 +10,7 @@ TARGET_FOLDER = os.path.abspath(os.path.join(os.path.dirname(__file__), "files")
 os.makedirs(TARGET_FOLDER, exist_ok=True)
 
 root_agent = LlmAgent(
-    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b")),
+    model=LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/qwen/qwen3.5-9b"), temperature=0, extra_body={"reasoning_effort": "none"}),
     name="filesystem_assistant",
     instruction="Ajude o usuário a consultar arquivos. Use as tools disponíveis.",
     tools=[

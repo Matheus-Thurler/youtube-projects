@@ -9,7 +9,7 @@ from google.adk.models.lite_llm import LiteLlm
 from google.adk.skills import load_skill_from_dir, models
 from google.adk.tools import skill_toolset
 
-MODEL = LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/google/gemma-4-e4b"))
+MODEL = LiteLlm(model=os.getenv("LLM_MODEL", "lm_studio/qwen/qwen3.5-9b"), temperature=0, extra_body={"reasoning_effort": "none"})
 
 # skill em arquivos
 incident_skill = load_skill_from_dir(pathlib.Path(__file__).parent / "skills" / "incident-report")

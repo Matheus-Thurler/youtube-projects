@@ -62,7 +62,7 @@ Pasta criada com `uv init` + `uv add google-adk`. Instalar: `uv sync`. Modelo lo
 ```shell
 uv run adk web
 ```
-Escolha `team_agent`. Diga *Hi!* ou *Bye!* e veja, nos eventos, o `coordinator` delegando ao sub-agente. `team_agent/agent.py`: root + dois especialistas, cada um com `description` clara.
+Escolha `team_agent`. Diga *Hi!*, *quero 2 pizzas* e *tchau* e veja, nos eventos, o `coordenador` delegando a cada sub-agente. `team_agent/agent.py`: root + três especialistas (`saudacao_agent`, `pedido_agent`, `despedida_agent`), cada um com `description` clara e **uma tool própria** (`saudar`, `registrar_pedido`, `despedir`).
 
 ## Mesmo time em YAML (Agent Config)
 Doc: https://adk.dev/agents/config/ (recurso experimental).
@@ -73,18 +73,17 @@ Doc: https://adk.dev/agents/config/ (recurso experimental).
 yaml_team/
 ├── __init__.py
 ├── .env
-├── root_agent.yaml        # coordinator
+├── root_agent.yaml        # coordenador
 ├── agents/                # um YAML por sub-agente
-│   ├── greeting_agent.yaml
-│   ├── farewell_agent.yaml
+│   ├── saudacao_agent.yaml
 │   ├── pedido_agent.yaml
-│   └── confirmacao_agent.yaml
+│   └── despedida_agent.yaml
 ├── tools.py               # funções usadas como tools
 └── models.py              # LiteLlm (modelo local)
 ```
 
 - O root liga os sub-agentes por `sub_agents: - config_path: agents/x.yaml` (caminho relativo, dentro da pasta do agente).
-- Tools entram pelo nome completo: `yaml_team.tools.say_hello`.
+- Tools entram pelo nome completo: `yaml_team.tools.saudar`.
 - O YAML não passa argumentos de construtor, então o `LiteLlm` fica em `models.py` e é referenciado com `model_code`.
 
 Rodar: `cp .env.example yaml_team/.env`, `uv run adk web` e escolher `yaml_team`.
@@ -101,21 +100,24 @@ Cada pasta é independente, com seus próprios YAMLs. A diferença é o `agent.p
 
 Para rodar: `cp .env.example yaml_code_team/.env`, `uv run adk web` e escolher `yaml_code_team`.
 
-## Passando valores entre agentes (state)
-Mesma ideia do ep 04 (`output_key`), agora com dois agentes:
-- `pedido_agent` extrai produto e quantidade e grava com `output_key="pedido"` → `state["pedido"]`.
-- `confirmacao_agent` lê esse valor na `instruction` com `{pedido?}` (o `?` evita erro se a chave ainda não existe).
+## Por que cada especialista tem uma tool
+Modelo local pequeno delega bem quando cada sub-agente tem **uma tool própria**: a `description` diz *quando* chamar o agente, a tool diz *o que* ele faz. O pedido (`produto`, `quantidade`) já sai como argumento da tool, sem schema extra. Sem tool, o sub-agente pode chamar `transfer_to_agent` para si mesmo e o ADK dá `cannot transfer to itself`.
 
-Fluxo no `adk web`:
-1. *Quero 2 pizzas de calabresa* → coordinator delega ao `pedido_agent`; aba **State** mostra `pedido`.
-2. *Pode confirmar meu pedido* → coordinator delega ao `confirmacao_agent`, que confirma usando o valor salvo pelo outro agente.
+Fica de fora de propósito (outras aulas): passar valor entre agentes com `output_key` e `{chave?}` (ep 07, state), saída estruturada com `output_schema` (ep 04) e ordem fixa (ep 06 e ep 12).
 
-Quem decide a ordem aqui é o LLM (delegação). Para ordem fixa, ver o ep 06 (sequential e parallel).
+## Por que Qwen neste ep
+Com o `gemma-4-e4b`, o agente chamava a tool e depois o modelo só "pensava" e não respondia: `MODEL_RETURNED_NO_CONTENT`. Mudanças no `LiteLlm`:
+- `temperature=0`: o modelo escolhe sempre a palavra mais provável, sem sorteio. Respostas mais previsíveis.
+- `extra_body={"reasoning_effort": "none"}`: pede ao LM Studio para não gerar *thought*. Tela limpa e mais rápido. No `gemma-4-e4b` isso quebra (resposta vazia depois da tool); no Qwen funciona.
+- Modelo `qwen/qwen3.5-4b` (3 GB): `lms get qwen/qwen3.5-4b`. O `qwen/qwen3.5-9b` (6 GB) também passou no teste. Só esta aula usa o 4b como padrão.
+
+Teste de delegação (6 mensagens em PT e EN: saudação, pedido, despedida; 3 rodadas): `qwen3.5-9b` 18/18, `qwen3.5-4b` 18/18, `gemma-4-e4b` 6/18 com `reasoning_effort="none"`. O mesmo código no gemma, **sem** o `extra_body`, dá 18/18 (com *thought* na tela). O `yaml_team` e o `yaml_code_team` também deram 18/18 no 4b.
 
 ## Roteiro do vídeo
 1. Limite do agente único e por que dividir.
-2. Criar 2 sub-agentes com `name` e `description` claros.
+2. Criar 3 sub-agentes com `name`, `description` clara e uma tool.
 3. Root com `sub_agents=[...]` e ver a delegação no `adk web` (eventos).
 4. Modos `chat`, `task`, `single_turn` (tabela).
-5. Passar valor entre agentes: `output_key` + `{pedido?}` (state na aba State).
-6. Ligação com o episódio 06 (sequential e parallel) para fluxos fixos.
+5. O mesmo time em YAML.
+6. Por que Qwen: erro `MODEL_RETURNED_NO_CONTENT`, `temperature=0` e `reasoning_effort="none"`.
+7. Ligação com os episódios 07 (state), 06 (sequential e parallel) e 12 (workflow de grafo).

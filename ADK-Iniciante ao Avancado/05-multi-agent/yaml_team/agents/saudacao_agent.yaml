@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/google/adk-python/refs/heads/main/src/google/adk/agents/config_schemas/AgentConfig.json
 agent_class: LlmAgent
-name: farewell_agent
+name: saudacao_agent
 model_code:
   name: yaml_team.models.local_model
-description: Handles simple farewells and goodbyes using the say_goodbye tool.
-instruction: You only say goodbye. Use say_goodbye.
+description: "Cuida de cumprimentos e saudações."
+instruction: "Use saudar com o nome do usuário e responda com o resultado da tool."
 tools:
-  - name: yaml_team.tools.say_goodbye
+  - name: yaml_team.tools.saudar
