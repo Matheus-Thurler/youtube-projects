@@ -1,0 +1,15 @@
+# Qdrant local para a aula 08. Sobe com: docker compose up -d
+name: ep08
+
+services:
+  qdrant:
+    image: qdrant/qdrant
+    container_name: qdrant-ep08
+    ports:
+      - "6340:6333"   # host:container. A doc usa 6333:6333; aqui 6340 porque a 6333 pode estar ocupada
+    volumes:
+      - qdrant_data:/qdrant/storage   # dados fora do container
+
+volumes:
+  qdrant_data:
+    name: qdrant_ep08

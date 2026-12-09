@@ -40,13 +40,13 @@ Fonte: só a doc oficial do ADK: [Technical Overview](https://adk.dev/get-starte
 | 03 | Models (outros LLMs) |
 | 04 | `output_schema` / `output_key` |
 | 05 | Multi-agent |
-| 06 | `SequentialAgent` e `ParallelAgent` |
+| 06 | `Workflow` sequencial e paralelo (`SequentialAgent`/`ParallelAgent` deprecated) |
 | 07 | Session, State, Memory |
 | 08 | Grounding / RAG |
 | 09 | MCP |
 | 10 | Tools avançadas: long running, `AgentTool`, confirmação, OpenAPI, auth |
 | 11 | Skills |
-| 12 | `LoopAgent` e graph `Workflow` |
+| 12 | Grafos avançados: rotas, loop, aninhados, `LoopAgent` |
 | 13 | Workflows dinâmicos, humano no loop, retry |
 | 14 | Callbacks, plugins, safety |
 | 15 | Observability |

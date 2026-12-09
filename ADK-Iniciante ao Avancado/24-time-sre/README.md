@@ -7,7 +7,7 @@ Alerta → métricas, logs e runbook em paralelo → dashboard → relatório.
 
 | Peça | Episódio | Doc |
 |---|---|---|
-| Agentes em sequência e em paralelo; passar resultado pelo state com `output_key` | `06-sequential-parallel`, `07-sessions-e-state` | https://adk.dev/agents/workflow-agents/ |
+| `Workflow` com ramos em paralelo e `JoinNode`, depois o relatório | `06-sequential-parallel` | https://adk.dev/graphs/routes/ |
 | Tools do Grafana via MCP, `tool_filter` por agente | `09-mcp-tools` | https://adk.dev/tools-custom/mcp-tools/ · https://adk.dev/integrations/grafana-cloud/ |
 | Base de conhecimento (runbooks e livro) | `08-rag` | https://adk.dev/grounding/ · https://adk.dev/integrations/qdrant/ |
 | Bloquear conteúdo suspeito vindo de tools | `14-callbacks-e-plugins` | https://adk.dev/plugins/ · https://adk.dev/safety/ |
@@ -18,7 +18,7 @@ Alerta → métricas, logs e runbook em paralelo → dashboard → relatório.
 | Estrutura de projeto | `22-agents-cli` | https://adk.dev/get-started/agents-cli/ |
 
 ## Pontos de atenção segundo a doc
-- Template workflows (Sequential/Parallel/Loop) estão marcados como deprecated em favor de workflows de grafo (`JoinNode` para juntar ramos paralelos): https://adk.dev/graphs/routes/
+- Template workflows (Sequential/Parallel/Loop) estão deprecated; este projeto já usa `Workflow` + `JoinNode`: https://adk.dev/graphs/routes/
 - `McpToolset`: use `tool_filter`; em produção defina de forma síncrona em `agent.py`.
 - Saída de tool pode carregar prompt injection indireta (https://adk.dev/safety/).
 - Doc do Grafana MCP **hospedado** (Grafana Cloud): `https://mcp.grafana.com/mcp`, OAuth 2.1, acesso de leitura sempre disponível e escrita opcional. O servidor local em Docker (`grafana/mcp-grafana`) é do repositório da Grafana, não da doc do ADK.

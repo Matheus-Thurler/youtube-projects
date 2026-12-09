@@ -63,7 +63,7 @@ Pergunte um país; a resposta é JSON e o state ganha `found_capital`.
 
 **3. Demo no `adk web`:** pergunte "França", veja o JSON, abra a aba **State** e confira `found_capital` já parseado como `dict`.
 
-**Fechamento:** Pydantic define o formato, `output_schema` obriga, `output_key` guarda no state. No próximo episódio o state vira a cola entre agentes.
+**Fechamento:** Pydantic define o formato, `output_schema` obriga, `output_key` guarda no state. O state é detalhado no ep 07.
 
 ## Roteiro do vídeo
 1. Resposta em texto livre vs JSON previsível.

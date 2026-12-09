@@ -35,7 +35,7 @@ root_agent = Agent(model="gemini-flash-latest", name="files_retrieval_agent",
 Doc: https://adk.dev/integrations/qdrant/
 
 - O MCP Server do Qdrant dá ao agente busca semântica (memória, índice de código, base de conhecimento/RAG).
-- Pré-requisito: Qdrant rodando (Qdrant Cloud ou `docker run -p 6333:6333 qdrant/qdrant`).
+- Pré-requisito: Qdrant rodando (Qdrant Cloud ou `docker run -p 6333:6333 qdrant/qdrant`). Na aula usamos a porta **6340** no host (`-p 6340:6333`) e um volume, para os dados sobreviverem ao container.
 - Tools expostas: `qdrant-store` (guarda informação com metadados) e `qdrant-find` (busca em linguagem natural).
 - Configuração por variáveis: `QDRANT_URL`, `QDRANT_API_KEY`, `COLLECTION_NAME`, `QDRANT_LOCAL_PATH`, `EMBEDDING_MODEL` (padrão `sentence-transformers/all-MiniLM-L6-v2`), `EMBEDDING_PROVIDER` (`fastembed` ou `ollama`), `TOOL_STORE_DESCRIPTION`, `TOOL_FIND_DESCRIPTION`.
 - Conexão do exemplo da doc: `McpToolset` com `StdioConnectionParams` e `StdioServerParameters(command="uvx", args=["mcp-server-qdrant"], env={...})`.
@@ -46,12 +46,26 @@ Ver `../09-mcp-tools/`.
 ## Exemplo (uv)
 Pasta criada com `uv init` + `uv add google-adk`. Instalar: `uv sync`.
 
-Modelo local (LM Studio, como no ep 03): `lms server start` e `cp .env.example rag_agent/.env`. Troque o modelo em `LLM_MODEL`.
+Modelo local (LM Studio, como no ep 03): `lms server start` e `cp .env.example rag_agent/.env` (e o mesmo para `qdrant_agent`). Troque o modelo em `LLM_MODEL`.
 
+### A. `rag_agent`: `FilesRetrieval`
 ```shell
-uv run adk web
+uv run adk web   # escolha rag_agent
 ```
 `FilesRetrieval` gera embeddings ao carregar o agente, então o servidor do LM Studio precisa estar ligado já na abertura. O embedding também é local (`OpenAILikeEmbedding` + `EMBEDDING_MODEL`). Docs indexados: `rag_agent/docs/`.
+
+### B. `qdrant_agent`: Qdrant em Docker + MCP
+```shell
+docker compose up -d                     # usa o docker-compose.yml desta pasta
+curl localhost:6340/collections          # {"result":{"collections":[]}, ...}
+uv run adk web                           # escolha qdrant_agent
+```
+- Painel do Qdrant: http://localhost:6340/dashboard
+- O `uvx` baixa e roda o `mcp-server-qdrant`; na 1ª vez ele baixa o modelo de embedding (`all-MiniLM-L6-v2`, via `fastembed`), então a primeira chamada demora. O embedding aqui é do próprio servidor MCP, não do LM Studio.
+- Guardar: *Guarde este runbook: Se o pod ficar em CrashLoopBackOff, rode kubectl logs --previous...* (tool `qdrant-store`).
+- Buscar, em **outra** sessão: *O que fazer quando o pod está em CrashLoopBackOff?* (tool `qdrant-find`).
+- Equivalente sem compose: `docker run -d --name qdrant-ep08 -p 6340:6333 -v qdrant_ep08:/qdrant/storage qdrant/qdrant`.
+- Parar: `docker compose down` (os dados ficam no volume). Apagar também os dados: `docker compose down -v`.
 
 ## Sugestão de roteiro do vídeo
 1. O que é grounding e os três caminhos da doc.
